@@ -1,0 +1,5 @@
+[install]
+peer = false
+# Hoist all packages to root node_modules so Metro/Babel can
+# resolve transitive dependencies via require()
+publicHoistPattern = ["*"]

@@ -1,0 +1,17 @@
+{
+  "name": "@repo/query",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./keys": "./src/keys.ts"
+  },
+  "dependencies": {
+    "@repo/api": "workspace:*",
+    "@tanstack/react-query": "^5.62.8",
+    "hono": "^4.6.16"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "project",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "bun run --filter @repo/api dev",
+    "dev:web": "bun run --filter @repo/web dev",
+    "dev:mobile": "bun run --cwd apps/mobile start",
+    "db:generate": "bun run --filter @repo/database generate",
+    "db:migrate": "bun run --filter @repo/database migrate",
+    "typecheck": "tsc -b"
+  },
+  "overrides": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  }
+}
