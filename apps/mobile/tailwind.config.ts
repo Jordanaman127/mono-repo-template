@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+// @ts-expect-error nativewind/preset ships a CommonJS preset without module typings.
 import nativewind from "nativewind/preset";
 import preset from "@repo/ui/tailwind-preset";
 

@@ -8,9 +8,9 @@
     "./permissions": "./src/permissions/index.ts"
   },
   "dependencies": {
-    "better-auth": "^1.1.14"
+    "better-auth": "^1.6.13"
   },
   "devDependencies": {
-    "typescript": "^5.7.2"
+    "typescript": "^6.0.3"
   }
 }

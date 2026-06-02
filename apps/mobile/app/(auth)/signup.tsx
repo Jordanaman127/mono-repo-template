@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { Link } from "expo-router";
 import { signUp, signIn } from "../../lib/auth-client";
-import { Github, Chrome, Apple } from "lucide-react-native";
+import { GitBranch, Globe, Apple } from "lucide-react-native";
 
 export default function SignupScreen() {
   const [name, setName] = useState("");
@@ -63,7 +63,7 @@ export default function SignupScreen() {
             className="flex-row items-center justify-center gap-3 rounded-xl border border-border bg-card py-3.5 active:opacity-70"
             onPress={() => handleSocialLogin("github")}
           >
-            <Github size={18} color="#71717a" />
+            <GitBranch size={18} color="#71717a" />
             <Text className="text-sm font-medium text-foreground">
               Continue with GitHub
             </Text>
@@ -72,7 +72,7 @@ export default function SignupScreen() {
             className="flex-row items-center justify-center gap-3 rounded-xl border border-border bg-card py-3.5 active:opacity-70"
             onPress={() => handleSocialLogin("google")}
           >
-            <Chrome size={18} color="#71717a" />
+            <Globe size={18} color="#71717a" />
             <Text className="text-sm font-medium text-foreground">
               Continue with Google
             </Text>

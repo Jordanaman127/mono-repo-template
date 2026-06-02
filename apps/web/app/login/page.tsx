@@ -29,7 +29,7 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
 
-    const { error } = await signIn.email(
+    await signIn.email(
       { email, password },
       {
         onSuccess: () => {

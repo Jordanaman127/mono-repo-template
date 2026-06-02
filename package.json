@@ -11,10 +11,10 @@
     "dev:mobile": "bun run --cwd apps/mobile start",
     "db:generate": "bun run --filter @repo/database generate",
     "db:migrate": "bun run --filter @repo/database migrate",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b apps/api apps/mobile apps/web packages/database packages/query packages/shared packages/ui --noEmit"
   },
   "overrides": {
-    "@types/react": "19.2.14",
+    "@types/react": "19.2.16",
     "@types/react-dom": "19.2.3"
   }
 }
