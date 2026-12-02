@@ -24,14 +24,11 @@ export default function SignupScreen() {
     setError("");
     setLoading(true);
 
-    await signUp.email(
-      { name, email, password },
-      {
-        onError: (ctx) => {
-          setError(ctx.error.message);
-        },
-      }
-    );
+    const result = await signUp.email({ name, email, password });
+
+    if (result.error) {
+      setError(result.error.message ?? "Unable to create your account. Please try again.");
+    }
 
     setLoading(false);
   }

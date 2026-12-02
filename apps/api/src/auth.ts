@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { organization, admin } from "better-auth/plugins";
+import { admin } from "better-auth/plugins/admin";
+import { organization } from "better-auth/plugins/organization";
 import { expo } from "@better-auth/expo";
 import { db } from "@repo/database";
 import {
@@ -9,6 +10,10 @@ import {
   ownerAc,
   memberAc,
 } from "@repo/shared/permissions";
+
+const isDevelopment = (
+  globalThis as { process?: { env?: Record<string, string | undefined> } }
+).process?.env?.NODE_ENV === "development";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -33,7 +38,11 @@ export const auth = betterAuth({
     admin(),
     expo(),
   ],
-  trustedOrigins: ["http://localhost:3001", "procomm://"],
+  trustedOrigins: [
+    "http://localhost:3001",
+    "project://",
+    ...(isDevelopment ? ["exp://", "exp://**"] : []),
+  ],
 });
 
 export type Auth = typeof auth;

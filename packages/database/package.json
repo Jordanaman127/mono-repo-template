@@ -11,12 +11,12 @@
     "migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "drizzle-orm": "^0.45.2",
-    "postgres": "^3.4.9"
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.2.0"
   },
   "devDependencies": {
-    "@types/node": "^25.9.1",
-    "drizzle-kit": "^0.31.10",
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^6.0.3"
   }
 }

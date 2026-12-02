@@ -7,8 +7,8 @@ export const authClient = createAuthClient({
   baseURL: process.env.EXPO_PUBLIC_API_URL || "http://localhost:3000",
   plugins: [
     expoClient({
-      scheme: "procomm",
-      storagePrefix: "procomm",
+      scheme: "project",
+      storagePrefix: "project",
       storage: SecureStore,
     }),
     organizationClient(),

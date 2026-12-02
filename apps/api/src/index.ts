@@ -5,11 +5,26 @@ import { HTTPException } from "hono/http-exception";
 import { auth } from "./auth";
 import routes from "./routes";
 
+const configuredCorsOrigins = (
+  globalThis as { process?: { env?: Record<string, string | undefined> } }
+).process?.env?.CORS_ORIGIN;
+
+const corsOrigins = [
+  ...new Set([
+    "http://localhost:3001",
+    "project://",
+    ...(configuredCorsOrigins ?? "")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ]),
+];
+
 const app = new Hono()
   .use(logger())
   .use(
     cors({
-      origin: ["http://localhost:3001", "procomm://"],
+      origin: corsOrigins,
       credentials: true,
     }),
   )

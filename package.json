@@ -1,6 +1,7 @@
 {
   "name": "project",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -14,7 +15,14 @@
     "typecheck": "tsc -b apps/api apps/mobile apps/web packages/database packages/query packages/shared packages/ui --noEmit"
   },
   "overrides": {
-    "@types/react": "19.2.16",
-    "@types/react-dom": "19.2.3"
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript-eslint": "8.74.0",
+    "@esbuild-kit/core-utils": {
+      "esbuild@0.18": "0.25.12"
+    },
+    "@expo/fingerprint": {
+      "minimatch@10": "^11.0.10"
+    }
   }
 }

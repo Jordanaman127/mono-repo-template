@@ -23,14 +23,11 @@ export default function LoginScreen() {
     setError("");
     setLoading(true);
 
-    await signIn.email(
-      { email, password },
-      {
-        onError: (ctx) => {
-          setError(ctx.error.message);
-        },
-      }
-    );
+    const result = await signIn.email({ email, password });
+
+    if (result.error) {
+      setError(result.error.message ?? "Unable to sign in. Please try again.");
+    }
 
     setLoading(false);
   }

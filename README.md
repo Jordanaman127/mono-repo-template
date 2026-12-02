@@ -9,7 +9,7 @@ A full-stack TypeScript monorepo with a web app, mobile app, and shared API.
 | **Monorepo** | Bun workspaces |
 | **API** | [Hono](https://hono.dev) (Bun runtime) |
 | **Web** | [Next.js 16](https://nextjs.org) (App Router) |
-| **Mobile** | [Expo](https://expo.dev) + [Expo Router v6](https://docs.expo.dev/router/introduction/) |
+| **Mobile** | [Expo SDK 58](https://expo.dev) + [Expo Router](https://docs.expo.dev/router/introduction/) |
 | **Auth** | [Better Auth](https://better-auth.com) (email/password + social + organizations) |
 | **Database** | PostgreSQL + [Drizzle ORM](https://orm.drizzle.team) |
 | **Styling (Web)** | [Tailwind CSS v4](https://tailwindcss.com) + [shadcn/ui](https://ui.shadcn.com) |
@@ -34,7 +34,8 @@ packages/
 
 ## Prerequisites
 
-- [Bun](https://bun.sh) (runtime & package manager)
+- [Bun 1.4.5](https://bun.sh) (runtime and package manager)
+- [Node.js](https://nodejs.org) 22.13+ on the 22.x line, 24.3+ on 24.x, or 26+ for Expo SDK 58
 - [direnv](https://direnv.net) (environment variable management)
 - PostgreSQL (local or remote)
 - iOS Simulator or Android Emulator (for mobile)
